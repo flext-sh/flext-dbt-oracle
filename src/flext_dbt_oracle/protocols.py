@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """DBT Oracle protocols for FLEXT ecosystem.
 
 The 8 inner ``DbtOracle.*`` Protocol classes that previously lived here

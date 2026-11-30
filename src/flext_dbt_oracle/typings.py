@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Dbt Oracle Types — MRO composition of parent type namespaces.
 
 Structured data uses Pydantic models via m; no domain-specific aliases are declared.
