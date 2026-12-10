@@ -12,6 +12,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from typing import Annotated
 
 from flext_db_oracle import FlextDbOracleSettings
@@ -24,7 +26,7 @@ class FlextDbtOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
     dbt knobs live under ``DbtOracle.*``.
     """
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_DBT_ORACLE_",
         env_nested_delimiter="__",
         extra="ignore",
