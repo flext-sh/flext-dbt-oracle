@@ -16,6 +16,7 @@ from typing import Annotated
 
 from flext_db_oracle import FlextDbOracleSettings
 from flext_meltano import FlextMeltanoSettings, m
+from pydantic_settings import SettingsConfigDict
 
 
 class FlextDbtOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
@@ -24,7 +25,7 @@ class FlextDbtOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
     dbt knobs live under ``DbtOracle.*``.
     """
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_DBT_ORACLE_",
         env_nested_delimiter="__",
         extra="ignore",
