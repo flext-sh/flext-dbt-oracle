@@ -17,23 +17,15 @@ if TYPE_CHECKING:
     from flext_dbt_oracle._models.dbt import FlextDbtOracleModelsDbt
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleModelsBase": ".base",
+    "FlextDbtOracleModelsConfig": ".config",
+    "FlextDbtOracleModelsDbt": ".dbt",
+}
+__all__ = (
     "FlextDbtOracleModelsBase",
     "FlextDbtOracleModelsConfig",
     "FlextDbtOracleModelsDbt",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleModelsBase": ".base",
-        "FlextDbtOracleModelsConfig": ".config",
-        "FlextDbtOracleModelsDbt": ".dbt",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbtOracleModelsBase",
-        "FlextDbtOracleModelsDbt",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

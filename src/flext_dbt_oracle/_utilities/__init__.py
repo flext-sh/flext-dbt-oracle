@@ -18,21 +18,10 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
-    "FlextDbtOracleUtilitiesBase",
-    "FlextDbtOracleUtilitiesModelBuilder",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleUtilitiesBase": ".base",
+    "FlextDbtOracleUtilitiesModelBuilder": ".model_builder",
+}
+__all__ = ("FlextDbtOracleUtilitiesBase", "FlextDbtOracleUtilitiesModelBuilder")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracleUtilitiesBase": ".base",
-        "FlextDbtOracleUtilitiesModelBuilder": ".model_builder",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextDbtOracleUtilitiesBase",
-        "FlextDbtOracleUtilitiesModelBuilder",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

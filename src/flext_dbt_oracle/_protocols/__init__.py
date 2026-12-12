@@ -16,12 +16,10 @@ if TYPE_CHECKING:
     from flext_dbt_oracle._protocols.dbt import FlextDbtOracleProtocolsDbt
 
 
-__all__: tuple[str, ...] = ("FlextDbtOracleProtocolsBase", "FlextDbtOracleProtocolsDbt")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleProtocolsBase": ".base",
+    "FlextDbtOracleProtocolsDbt": ".dbt",
+}
+__all__ = ("FlextDbtOracleProtocolsBase", "FlextDbtOracleProtocolsDbt")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextDbtOracleProtocolsBase": ".base", "FlextDbtOracleProtocolsDbt": ".dbt"},
-    public_exports=__all__,
-    deferred_members=("FlextDbtOracleProtocolsDbt",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

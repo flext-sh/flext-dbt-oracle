@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_dbt_oracle._constants.enums import FlextDbtOracleConstantsEnums
 
 
-__all__: tuple[str, ...] = (
-    "FlextDbtOracleConstantsBase",
-    "FlextDbtOracleConstantsEnums",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracleConstantsBase": ".base",
+    "FlextDbtOracleConstantsEnums": ".enums",
+}
+__all__ = ("FlextDbtOracleConstantsBase", "FlextDbtOracleConstantsEnums")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextDbtOracleConstantsBase": ".base", "FlextDbtOracleConstantsEnums": ".enums"},
-    public_exports=__all__,
-    deferred_members=("FlextDbtOracleConstantsEnums",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
