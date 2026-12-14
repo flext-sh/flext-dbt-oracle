@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_db_oracle import FlextDbOracleSettings
 from flext_meltano import FlextMeltanoSettings, m
@@ -78,8 +78,23 @@ class FlextDbtOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
     )
 
 
-settings: FlextDbtOracleSettings = FlextDbtOracleSettings.fetch_global()
-"""Pre-instantiated project settings singleton — ``from flext_dbt_oracle``
-import ``settings``."""
+if TYPE_CHECKING:
+    settings: FlextDbtOracleSettings
+
+
+def __getattr__(name: str) -> FlextDbtOracleSettings:
+    """Resolve the settings singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "settings":
+        return FlextDbtOracleSettings.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextDbtOracleSettings", "settings"]
