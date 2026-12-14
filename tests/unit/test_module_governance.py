@@ -14,7 +14,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import tm, u
+import tests
+from tests import u
 
 
 class TestsFlextDbtOracleModuleGovernance(u.Tests.FlextTestsModuleGovernance):
@@ -28,7 +29,7 @@ class TestsFlextDbtOracleModuleGovernance(u.Tests.FlextTestsModuleGovernance):
         """Test package exposes at least one module."""
         modules = self._iter_package_modules()
 
-        tm.that(
+        tests.tm.that(
             modules,
             truth=True,
             msg="expected flext_dbt_oracle package to expose modules",

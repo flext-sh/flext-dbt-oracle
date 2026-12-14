@@ -11,7 +11,8 @@ from typing import override
 
 from flext_tests import FlextTestsServiceBase
 
-from tests import TestsFlextDbtOracleSettings, m, p
+import tests
+from tests import p
 
 
 class TestsFlextDbtOracleServiceBase(FlextTestsServiceBase):
@@ -24,7 +25,9 @@ class TestsFlextDbtOracleServiceBase(FlextTestsServiceBase):
     @classmethod
     @override
     def runtime_bootstrap_options(cls) -> p.RuntimeBootstrapOptions:
-        return m.RuntimeBootstrapOptions(settings_type=TestsFlextDbtOracleSettings)
+        return tests.m.RuntimeBootstrapOptions(
+            settings_type=tests.TestsFlextDbtOracleSettings
+        )
 
 
 s = TestsFlextDbtOracleServiceBase
