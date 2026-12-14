@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+import flext_infra
 import pytest
 
 import tests
@@ -135,5 +136,5 @@ class TestsFlextDbtOracleImpl:
         kwargs: Mapping[str, str],
     ) -> None:
         """Both schema_name and table_name are mandatory."""
-        with tests.u.Tests.raises(tests.m.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(tests.m.ValidationError):
             tests.m.DbtOracle.OracleTableAdapter(**kwargs)
