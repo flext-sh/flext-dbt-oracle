@@ -7,11 +7,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from flext_dbt_oracle.constants import c
-from flext_dbt_oracle.models import m
-from flext_dbt_oracle.protocols import p
+from flext_dbt_oracle import c, m
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+    from flext_dbt_oracle import p
 
 
 class FlextDbtOracleUtilitiesModelBuilder:

@@ -15,7 +15,8 @@ from flext_meltano import (
 # NOTE (multi-agent): settings-fallout lane (mro-rn88) — import the module `settings`
 # singleton for the strict `from <pkg> import settings` access form
 # (was bare/undefined).
-from flext_dbt_oracle import FlextDbtOracleSettings, c, m, p, settings, t
+import flext_dbt_oracle
+from flext_dbt_oracle import FlextDbtOracleSettings, m, p, t
 
 
 class FlextDbtOracleServiceBase(_meltano_FlextMeltanoDbtServiceBase):
@@ -35,7 +36,7 @@ class FlextDbtOracleServiceBase(_meltano_FlextMeltanoDbtServiceBase):
     @override
     def settings(self) -> FlextDbtOracleSettings:
         """The typed dbt-oracle settings namespace."""
-        return settings
+        return flext_dbt_oracle.settings
 
     @property
     @override
@@ -44,15 +45,15 @@ class FlextDbtOracleServiceBase(_meltano_FlextMeltanoDbtServiceBase):
         # NOTE (multi-agent): mro-rn88 ADR-006 thin-driver — connection scalars from
         # settings.DbOracle.* (SSOT, no duplication); dbt schema from
         # settings.DbtOracle.
-        db = settings.DbOracle
+        db = flext_dbt_oracle.settings.DbOracle
         return m.DbtOracle.DbtConnectionProfile(
             host=db.host,
             port=db.port,
             user=db.username,
             password=db.password,
             service_name=db.service_name,
-            schema_name=settings.DbtOracle.schema_name
-            or c.DbtOracle.DEFAULT_SCHEMA_NAME,
+            schema_name=flext_dbt_oracle.settings.DbtOracle.schema_name
+            or flext_dbt_oracle.c.DbtOracle.DEFAULT_SCHEMA_NAME,
             project=self.dbt_project_name,
         )
 
