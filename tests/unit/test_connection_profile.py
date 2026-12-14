@@ -7,8 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_dbt_oracle import FlextDbtOracleServiceBase
-from tests import c, m, p, tm
+import flext_dbt_oracle
+import tests
 
 
 class TestsFlextDbtOracleConnectionProfile:
@@ -17,13 +17,13 @@ class TestsFlextDbtOracleConnectionProfile:
     @staticmethod
     def test_connection_profile_returns_typed_oracle_wire_shape() -> None:
         """connection_profile returns the typed dbt Oracle wire shape."""
-        service = FlextDbtOracleServiceBase()
-        profile = tm.instance(
-            service.connection_profile, m.DbtOracle.DbtConnectionProfile
+        service = flext_dbt_oracle.FlextDbtOracleServiceBase()
+        profile = tests.tm.instance(
+            service.connection_profile, tests.m.DbtOracle.DbtConnectionProfile
         )
 
-        tm.that(profile, is_=p.Meltano.DbtConnectionProfile)
-        tm.that(
+        tests.tm.that(profile, is_=tests.p.Meltano.DbtConnectionProfile)
+        tests.tm.that(
             profile.model_dump(by_alias=True),
             eq={
                 "type": "oracle",
@@ -31,7 +31,7 @@ class TestsFlextDbtOracleConnectionProfile:
                 "port": profile.port,
                 "user": profile.user,
                 "password": profile.password,
-                c.ContextKey.SERVICE_NAME: profile.service_name,
+                tests.c.ContextKey.SERVICE_NAME: profile.service_name,
                 "schema": profile.schema_name,
                 "project": service.dbt_project_name,
             },
