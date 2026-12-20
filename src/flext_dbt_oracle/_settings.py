@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 from flext_db_oracle import FlextDbOracleSettings
 from flext_meltano import FlextMeltanoSettings, m
@@ -78,8 +78,8 @@ class FlextDbtOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
     )
 
 
-if TYPE_CHECKING:
-    settings: FlextDbtOracleSettings
+settings: FlextDbtOracleSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextDbtOracleSettings:
