@@ -27,9 +27,9 @@ This section is generated from public exports and real docstrings.
 
 ## Surface Summary
 
-- Primary facades: `FlextDbtOracle`, `FlextDbtOracleConfig`, `FlextDbtOracleConstants`,
-  `FlextDbtOracleModels`, `FlextDbtOracleProtocols`, `FlextDbtOracleServiceBase` (+4
-  more)
+- Primary facades: `FlextDbtOracleVersion`, `FlextDbtOracleConfig`,
+  `FlextDbtOracleSettings`, `FlextDbtOracle`, `FlextDbtOracleServiceBase`,
+  `FlextDbtOracleConstants` (+4 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).

@@ -18,14 +18,13 @@
   Development :: Libraries :: Python Modules, Typing :: Typed
 - Project class: `integration`
 - Keywords: `data-transformation`, `dbt`, `enterprise`, `flext`, `sql`, `typed`
-- Main facades: `FlextDbtOracle`, `FlextDbtOracleConfig`, `FlextDbtOracleConstants`,
-  `FlextDbtOracleModels`, `FlextDbtOracleProtocols`, `FlextDbtOracleServiceBase`,
-  `FlextDbtOracleSettings`, `FlextDbtOracleTypes` (+2 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextDbtOracle`, `FlextDbtOracleConfig`,
-  `FlextDbtOracleConstants`, `FlextDbtOracleModels`, `FlextDbtOracleProtocols`,
-  `FlextDbtOracleServiceBase`, `FlextDbtOracleSettings`, `FlextDbtOracleTypes`,
-  `FlextDbtOracleUtilities`, `FlextDbtOracleVersion` (+3 more)
+- Main facades: `FlextDbtOracleVersion`, `FlextDbtOracleConfig`,
+  `FlextDbtOracleSettings`, `FlextDbtOracle`, `FlextDbtOracleServiceBase`,
+  `FlextDbtOracleConstants`, `FlextDbtOracleModels`, `FlextDbtOracleProtocols` (+2 more)
+- Alias exports: `s`, `c`, `m`, `p`, `t`, `u`, `d`, `e`, `h`, `r`, `x`
+- Public symbol exports: `FlextDbtOracleVersion`, `FlextDbtOracleConfig`, `config`,
+  `FlextDbtOracleSettings`, `settings`, `FlextDbtOracle`, `FlextDbtOracleServiceBase`,
+  `main`, `FlextDbtOracleConstants`, `FlextDbtOracleModels` (+3 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 
