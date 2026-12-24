@@ -37,7 +37,41 @@ if TYPE_CHECKING:
     from flext_dbt_oracle.utilities import FlextDbtOracleUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextDbtOracle": ".api",
+    "FlextDbtOracleConfig": "._config",
+    "FlextDbtOracleConstants": ".constants",
+    "FlextDbtOracleModels": ".models",
+    "FlextDbtOracleProtocols": ".protocols",
+    "FlextDbtOracleServiceBase": ".base",
+    "FlextDbtOracleSettings": "._settings",
+    "FlextDbtOracleTypes": ".typings",
+    "FlextDbtOracleUtilities": ".utilities",
+    "FlextDbtOracleVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_meltano",
+    "e": "flext_meltano",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": ".base",
+    "settings": "._settings",
+    "t": ".typings",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "FlextDbtOracle",
     "FlextDbtOracleConfig",
     "FlextDbtOracleConstants",
@@ -72,44 +106,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextDbtOracle": ".api",
-        "FlextDbtOracleConfig": "._config",
-        "FlextDbtOracleConstants": ".constants",
-        "FlextDbtOracleModels": ".models",
-        "FlextDbtOracleProtocols": ".protocols",
-        "FlextDbtOracleServiceBase": ".base",
-        "FlextDbtOracleSettings": "._settings",
-        "FlextDbtOracleTypes": ".typings",
-        "FlextDbtOracleUtilities": ".utilities",
-        "FlextDbtOracleVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_meltano",
-        "e": "flext_meltano",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": ".base",
-        "settings": "._settings",
-        "t": ".typings",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_dbt_oracle.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
