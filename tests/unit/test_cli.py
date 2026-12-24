@@ -7,9 +7,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-import tests
+from tests import main, tm
 
 
 class TestsFlextDbtOracleCli:
@@ -18,7 +18,7 @@ class TestsFlextDbtOracleCli:
     @staticmethod
     def test_unknown_subcommand_exits_with_failure() -> None:
         """An unsupported dbt subcommand propagates the base failure exit."""
-        with flext_infra.FlextInfraTestRunner.nodes.raises(SystemExit) as exit_info:
-            tests.main(["not-a-dbt-command"])
+        with FlextInfraTestRunner.nodes.raises(SystemExit) as exit_info:
+            main(["not-a-dbt-command"])
 
-        tests.tm.that(exit_info.value.code, eq=1)
+        tm.that(exit_info.value.code, eq=1)

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_dbt_oracle
+from flext_dbt_oracle import FlextDbtOracle
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -28,7 +28,7 @@ def main(args: Sequence[str] | None = None) -> int:
         Process exit code from the dispatched dbt command.
 
     """
-    return flext_dbt_oracle.FlextDbtOracle().cli_main(args)
+    return FlextDbtOracle().cli_main(args)
 
 
 __all__: list[str] = ["main"]

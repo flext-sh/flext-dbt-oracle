@@ -12,7 +12,7 @@ from __future__ import annotations
 # scalars (no enum rejection) and pool bounds carry no cross-field validator here.
 from flext_db_oracle import FlextDbOracleSettings
 
-import tests
+from tests import tm
 
 
 class TestsFlextDbtOracleConfigValidationPart:
@@ -27,8 +27,8 @@ class TestsFlextDbtOracleConfigValidationPart:
                 service_name="XEPDB1",
             ),
         )
-        tests.tm.that(settings.DbOracle.host, is_=str)
-        tests.tm.that(settings.DbOracle.host, ne="")
+        tm.that(settings.DbOracle.host, is_=str)
+        tm.that(settings.DbOracle.host, ne="")
 
     @staticmethod
     def test_config_default_username_applied() -> None:
@@ -39,8 +39,8 @@ class TestsFlextDbtOracleConfigValidationPart:
                 service_name="XEPDB1",
             ),
         )
-        tests.tm.that(settings.DbOracle.username, is_=str)
-        tests.tm.that(settings.DbOracle.username, ne="")
+        tm.that(settings.DbOracle.username, is_=str)
+        tm.that(settings.DbOracle.username, ne="")
 
     @staticmethod
     def test_config_default_password_applied() -> None:
@@ -51,4 +51,4 @@ class TestsFlextDbtOracleConfigValidationPart:
                 username="testuser",
             ),
         )
-        tests.tm.that(settings.DbOracle.password, is_=str)
+        tm.that(settings.DbOracle.password, is_=str)
