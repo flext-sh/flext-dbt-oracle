@@ -15,11 +15,7 @@ if TYPE_CHECKING:
     from flext_dbt_oracle._typings.base import FlextDbtOracleTypesBase
 
 
-__all__: tuple[str, ...] = ("FlextDbtOracleTypesBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {"FlextDbtOracleTypesBase": ".base"}
+__all__ = ("FlextDbtOracleTypesBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextDbtOracleTypesBase": ".base"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
